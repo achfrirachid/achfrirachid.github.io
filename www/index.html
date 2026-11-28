@@ -532,7 +532,8 @@ body::before{opacity:.22!important;}
 .sec-card.sc-rawd::before,.sec-card.sc-daam::before{position:absolute;left:10px;top:8px;font-size:15px;opacity:.7;} .sc-rawd::before{content:"🌸🌼";} .sc-daam::before{content:"✨🌷";}
 </style>
 <style id="softUiCss">
-#phoneSyncBtn{order:2;grid-column:1/4;background:linear-gradient(135deg,#dcfce7,#fce7f3)!important;color:#166534!important;border:1.5px solid #22c55e!important;}
+#cloudControlMainBtn{grid-column:2/4!important;}
+#phoneSyncBtn{order:2;grid-column:1/2!important;font-size:12.5px!important;line-height:1.2!important;white-space:normal!important;padding:0 6px!important;text-align:center;background:linear-gradient(135deg,#dcfce7,#fce7f3)!important;color:#166534!important;border:1.5px solid #22c55e!important;}
 #phoneSyncBtn.ps-on{background:linear-gradient(135deg,#bbf7d0,#fde68a)!important;border-color:#16a34a!important;animation:psPulse 1.6s ease-in-out infinite;}
 @keyframes psPulse{0%,100%{box-shadow:0 5px 12px rgba(34,197,94,.25);}50%{box-shadow:0 5px 18px rgba(34,197,94,.55);}}
 .sec-count b{display:block;font-size:32px!important;line-height:1.1;}
@@ -756,8 +757,8 @@ body::before{opacity:.22!important;}
     <span id="cloudHealthAlertBadge" onclick="openCloudHealthFromBadge();" title="توقفت إحدى السحابات عن الحفظ" style="display:none;width:20px;height:20px;border-radius:50%;background:#e11d48;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;flex-shrink:0;align-self:center;">☁️</span>
     <span id="cloudPendingBadge" onclick="showCloudPendingDetails();" title="عدد الطلبة/التعديلات اللي مازال ما تأكدش دخولها لكل السحابات" style="display:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;flex-shrink:0;align-self:center;">0</span>
     </div>
-    <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
     <button class="pill-btn hdr-btn" id="phoneSyncBtn" onclick="togglePhoneSync()">🔄 مزامنة الهاتفين 📱📱</button>
+    <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
     <button class="pill-btn hdr-btn" id="adminMainBtn" onclick="openAdminPanel()">🗂️ الإدارة 😄</button>
     <button class="hdr-btn" id="hdrBellBtn" aria-label="التنبيهات" onclick="try{enableAndroidNotifications()}catch(e){}">🔔</button>
   </div>
@@ -5422,8 +5423,8 @@ function buildBirthDateReportTableOnlyHtml(){
 async function exportRawdReportFile(){
   const list = getRawdReportList();
   if(!list.length){ toast('⚠️ ماكاين حتى طالب فالروض'); return; }
-  const headers = ['الاسم الكامل','تاريخ الازدياد','يوم الالتحاق','هاتف ولي الأمر','رقم مسار','رقم التسجيل','المبلغ الشهري'];
-  const data = list.map(s => [s.name||'', isoToDisplay(s.birthDate)||'', isoToDisplay(s.startDate)||'', s.phone||'', s.masarId||'', s.regId||'', s.monthlyAmount||'']);
+  const headers = ['الاسم الكامل','تاريخ الازدياد','هاتف ولي الأمر','رقم مسار'];
+  const data = list.map(s => [s.name||'', isoToDisplay(s.birthDate)||'', s.phone||'', s.masarId||'']);
   const stamp = isoDate(new Date());
   try{
     if(typeof XLSX !== 'undefined'){
@@ -5453,12 +5454,13 @@ function openBirthDateReportOverlay(){
 // المطلوبة لملف الطالب(ة)، تختار الطالب وتصيفطها مباشرة لواتساب ولي الأمر.
 // ============================================================
 function buildBirthDateReportWorksheet(){
-  const headers = ['الاسم الكامل', 'تاريخ الازدياد', 'يوم الالتحاق', 'رقم هاتف ولي الأمر'];
+  const list = getRawdReportList();
+  const headers = ['الاسم الكامل', 'تاريخ الازدياد', 'هاتف ولي الأمر', 'رقم مسار'];
   const data = list.map(s => [
     s.name || '',
     isoToDisplay(s.birthDate) || '',
-    isoToDisplay(s.startDate) || '',
-    s.phone || ''
+    s.phone || '',
+    s.masarId || ''
   ]);
   const titleRow = ['جمعية المعرفة'];
   const subtitleRow = ['تقرير الطلبة — تاريخ الازدياد'];
@@ -18391,11 +18393,11 @@ function soon(){ if(!running) return; misses=0; nextScan=0; clearTimeout(soonT);
 async function startSync(){
   if(running||starting) return;
   if(!curCode()){ status='⚠️ دخل كود المزامنة أولا (نفس الكود فالهاتفين)'; refreshUi(); return; }
-  starting=true; try{ loadMaps(); var r=await P.start(); myIp=r.ip||null; running=true; localStorage.setItem(K_ON,'1'); clearTimeout(autoOffT); autoOffT=setTimeout(function(){ if(running){ stopSync().then(function(){ status='⏹ تطفات بوحدها من بعد 5 دقائق'; refreshUi(); }); } },300000); scanLocal(); status='🔍 كنقلب على الهاتف الآخر...'; refreshUi(); await drain(); await discover(true); askBattery(); clearInterval(timer); var tick=0; misses=0; nextScan=0; timer=setInterval(function(){ if(!running||document.visibilityState==='hidden') return; tick++; drain(); if(!peers.length){ if(tick>=nextScan){ discover(true); misses++; nextScan=tick+Math.min(misses,2); } } else { misses=0; pushNow(); } },3000); }
+  starting=true; try{ loadMaps(); var r=await P.start(); myIp=r.ip||null; running=true; localStorage.setItem(K_ON,'1'); clearTimeout(autoOffT); autoOffAt=Date.now()+300000; autoOffT=setTimeout(function(){ if(running){ stopSync().then(function(){ status='⏹ تطفات بوحدها من بعد 5 دقائق'; refreshUi(); try{ toast('⏹ المزامنة تطفات بوحدها من بعد 5 دقائق (توفير البطارية)'); }catch(e){} }); } },300000); scanLocal(); status='🔍 كنقلب على الهاتف الآخر...'; refreshUi(); await drain(); await discover(true); askBattery(); clearInterval(timer); var tick=0; misses=0; nextScan=0; timer=setInterval(function(){ if(!running||document.visibilityState==='hidden') return; tick++; drain(); if(!peers.length){ if(tick>=nextScan){ discover(true); misses++; nextScan=tick+Math.min(misses,2); } } else { misses=0; pushNow(); } },3000); }
   catch(e){ status='⚠️ ما قدرتش نشغل السيرفر المحلي — غادي نعاود'; refreshUi(); } finally{ starting=false; }
 }
-var autoOffT=null;
-async function stopSync(){ clearTimeout(autoOffT); running=false; localStorage.setItem(K_ON,'0'); clearInterval(timer); try{ await P.stop(); }catch(e){} peers=[]; status='متوقف'; refreshUi(); }
+var autoOffT=null, autoOffAt=0;
+async function stopSync(){ clearTimeout(autoOffT); autoOffAt=0; running=false; localStorage.setItem(K_ON,'0'); clearInterval(timer); try{ await P.stop(); }catch(e){} peers=[]; status='متوقف'; refreshUi(); }
 var draining=false;
 async function drain(){ if(draining||!running) return; draining=true; try{ for(var g=0;g<200;g++){ var r=await P.drain(); var it=(r&&r.items)||[]; for(var k=0;k<it.length;k++){ await onMsg({data:it[k].data,from:it[k].from}); } if(!r||!r.more) break; } }catch(e){} finally{ draining=false; } }
 async function askBattery(){ try{ if(localStorage.getItem('lanSyncBattAskV1')) return; var r=await P.isIgnoringBattery(); if(r&&!r.ignoring){ localStorage.setItem('lanSyncBattAskV1','1'); await P.requestIgnoreBattery(); } }catch(e){} }
@@ -18427,44 +18429,75 @@ var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function genCode(){ var u=crypto.getRandomValues(new Uint8Array(8)),c=''; for(var i=0;i<8;i++) c+=AL[u[i]%AL.length]; return c; }
 function normCode(v){ return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
 function fmtCode(c){ return c? c.slice(0,4)+'-'+c.slice(4):''; }
-var admBtn=null;
+var admBtn=null, mainBtn=null;
 var box=document.createElement('div'); box.id='lanBox';
 box.style.cssText='display:none;position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);z-index:100000;background:#fff;color:#111;border-radius:14px;padding:14px;box-shadow:0 6px 30px rgba(0,0,0,.45);direction:rtl;font-size:14px;max-height:85vh;overflow:auto;';
 box.innerHTML='<div style="font-weight:bold;margin-bottom:6px">🔗 مزامنة بين الهاتفين (نفس الروتر)</div>'
-+'<div style="font-size:12px;color:#555;margin-bottom:8px">كتخدم بلا إنترنت (غير نفس Wi-Fi)، وكتخدم حتى مع الإنترنت. السحابات والحفظ فالهاتف والـ Download كيبقاو خدامين بحالهم.</div>'
++'<div style="font-size:12px;color:#555;margin-bottom:8px">كتخدم بلا إنترنت (غير نفس Wi-Fi)، وكتخدم حتى مع الإنترنت. السحابات والحفظ فالهاتف والـ Download كيبقاو خدامين بحالهم. هنا غير الكود؛ التشغيل والإيقاف من الواجهة الرئيسية (زر «📶 تشغيل»).</div>'
 +'<div id="lanSt" style="margin-bottom:8px;font-weight:bold"></div>'
 +'<div style="font-size:12px;color:#555">كود المزامنة (ولّدو فالهاتف الأساسي، ودخلو بنفسو فالهاتف الثانوي والثالث):</div>'
 +'<input id="lanCode" type="text" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #0f766e;border-radius:8px;margin:4px 0 8px;font-size:22px;letter-spacing:3px;text-align:center;direction:ltr;font-family:monospace">'
 +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="lanGen" style="flex:1;padding:9px;border:0;border-radius:8px;background:#f59e0b;color:#fff">🎲 كود جديد</button><button id="lanCopy" style="flex:1;padding:9px;border:0;border-radius:8px;background:#64748b;color:#fff">📋 نسخ</button></div>'
-+'<div style="display:flex;gap:6px;flex-wrap:wrap"><button id="lanTog" style="flex:1;padding:9px;border:0;border-radius:8px;background:#0f766e;color:#fff"></button>'
++'<div style="display:flex;gap:6px;flex-wrap:wrap"><button id="lanTog" style="display:none;flex:1;padding:9px;border:0;border-radius:8px;background:#0f766e;color:#fff"></button>'
 +'<button id="lanFull" style="flex:1;padding:9px;border:0;border-radius:8px;background:#2563eb;color:#fff">🔄 مزامنة كاملة</button>'
 +'<button id="lanFind" style="flex:1;padding:9px;border:0;border-radius:8px;background:#7c3aed;color:#fff">🔍 قلب</button></div>'
 +'<div id="lanInfo" style="margin-top:8px;font-size:12px;color:#555"></div>'
 +'<div style="margin-top:6px;text-align:left"><button id="lanClose" style="padding:6px 14px;border:0;border-radius:8px;background:#e5e7eb">سد</button></div>';
-function refreshUi(){ var a=document.getElementById('lanSt'); if(a){ a.textContent=status; document.getElementById('lanTog').textContent=running?'⏹ إيقاف':'▶️ تشغيل'; document.getElementById('lanInfo').textContent=(myIp?('IP ديالي: '+myIp+' — '):'')+'[رسائل:'+DBG.got+' كود غالط:'+DBG.badKey+' حساب مختلف:'+DBG.badProf+' تطبقو:'+DBG.applied+'] — '+'الهواتف: '+(peers.length?peers.join(', '):'ما كاين حتى واحد')+' — آخر مزامنة: '+lastTxt()+' — كتبدا غير مللي كتكلك على الخانة (فالهاتفين معا) وكتطفى بوحدها من بعد 5 دقائق'; }
-  if(admBtn) admBtn.textContent='🔗 مزامنة الهاتفين'+(running?(peers.length?' ✅':' ⏳'):''); }
+function refreshUi(){ var a=document.getElementById('lanSt'); if(a){ a.textContent=status; document.getElementById('lanTog').textContent=running?'⏹ إيقاف':'▶️ تشغيل'; document.getElementById('lanInfo').textContent=(myIp?('IP ديالي: '+myIp+' — '):'')+'[رسائل:'+DBG.got+' كود غالط:'+DBG.badKey+' حساب مختلف:'+DBG.badProf+' تطبقو:'+DBG.applied+'] — '+'الهواتف: '+(peers.length?peers.join(', '):'ما كاين حتى واحد')+' — آخر مزامنة: '+lastTxt()+' — كتبدا غير مللي كتكلك «📶 تشغيل» فالواجهة الرئيسية (فالهاتفين معا) وكتطفى بوحدها من بعد 5 دقائق'; }
+  if(admBtn) admBtn.textContent='🔗 مزامنة الهاتفين'+(running?(peers.length?' ✅':' ⏳'):''); updMain(); }
+function updMain(){
+  if(!mainBtn) return;
+  if(!running){ mainBtn.classList.remove('lan-on'); mainBtn.innerHTML=starting?'⏳ كنشغل...':'📶 تشغيل'; return; }
+  var left=Math.max(0,autoOffAt-Date.now()), m=Math.floor(left/60000), sec=Math.floor((left%60000)/1000);
+  mainBtn.classList.add('lan-on'); mainBtn.innerHTML=(peers.length?'✅ مرتبط ':'🔍 كنقلب ')+m+':'+(sec<10?'0':'')+sec+'<br>⏹ إيقاف';
+}
+async function onMainClick(){
+  try{
+    if(running){ await stopSync(); try{ toast('⏹ تطفات المزامنة'); }catch(e){} return; }
+    if(starting) return;
+    if(!curCode()){ try{ toast('⚠️ خاصك كود المزامنة: 🗂️ الإدارة ← 🔗 مزامنة الهاتفين (ولّدو فهاتف ودخلو فالآخر)', 6000); }catch(e){} return; }
+    try{ toast('⏳ كنشغل المزامنة...'); }catch(e){}
+    var pr=startSync(); updMain(); await pr;
+    try{ toast(status, 5000); }catch(e){}
+  }catch(e){}
+}
+setInterval(function(){ if(running && document.visibilityState!=='hidden') updMain(); },1000);
 function setCode(c){ c=normCode(c); localStorage.setItem(K_CODE,c); keyP=null; var i=document.getElementById('lanCode'); if(i) i.value=fmtCode(c); return c; }
 function mount(){
   document.body.appendChild(box);
   var inp=document.getElementById('lanCode'); inp.value=fmtCode(curCode()); inp.placeholder='XXXX-XXXX';
-  inp.addEventListener('change',function(){ setCode(inp.value); if(localStorage.getItem(K_ON)==='0') return; (running?stopSync():Promise.resolve()).then(function(){ if(curCode().length===8){ localStorage.setItem(K_ON,'1'); startSync(); } }); });
+  inp.addEventListener('change',function(){ var wasRun=running; setCode(inp.value); (running?stopSync():Promise.resolve()).then(function(){ status=(wasRun?'الكود تبدل — ':'الكود تحفظ ✅ — ')+'كلك على «📶 تشغيل» فالواجهة الرئيسية'; refreshUi(); }); });
   document.getElementById('lanClose').onclick=function(){ box.style.display='none'; };
-  document.getElementById('lanGen').onclick=function(){ (running?stopSync():Promise.resolve()).then(function(){ setCode(genCode()); status='كود جديد — دخلو نفس الكود فالهاتف الآخر (غادي يتزامنو بوحدهم)'; localStorage.setItem(K_ON,'1'); refreshUi(); startSync(); }); };
+  document.getElementById('lanGen').onclick=function(){ (running?stopSync():Promise.resolve()).then(function(){ setCode(genCode()); status='كود جديد ✅ — دخلو نفس الكود فالهاتف الآخر، ومن بعد كلك «📶 تشغيل» فالواجهة الرئيسية فالهاتفين'; refreshUi(); }); };
   document.getElementById('lanCopy').onclick=function(){ var c=fmtCode(curCode()); try{ navigator.clipboard.writeText(c); status='📋 تنسخ الكود'; }catch(e){ status='الكود: '+c; } refreshUi(); };
   document.getElementById('lanTog').onclick=function(){ setCode(inp.value); if(running) stopSync(); else startSync(); };
   document.getElementById('lanFind').onclick=function(){ if(!running){ status='شغل المزامنة أولا'; refreshUi(); return; } discover(true); };
   document.getElementById('lanFull').onclick=function(){ if(!running){ status='شغل المزامنة أولا'; refreshUi(); return; } FP={}; TS={}; if(peers.length){ sendAll({t:'hello',p:prof(),from:dev,have:[],del:delIds()}).then(function(){ status='🔄 تصيفطات مزامنة كاملة'; refreshUi(); }); } else discover(true); };
   /* الخانة فالواجهة الرئيسية */
   /* 2026-11-28: الزر بجانب «التحكم فالسحابات» فالواجهة الرئيسية */
-  var cloudB=document.getElementById('cloudControlMainBtn');
-  if(cloudB && cloudB.parentElement){
-    var stl=document.createElement('style'); stl.textContent='#cloudControlMainBtn{grid-column:2/4!important;} #lanHomeBtn{order:2;grid-column:1/2;font-size:13px!important;padding:0 6px!important;white-space:nowrap;background:linear-gradient(135deg,#0f766e,#0d9488)!important;color:#fff!important;border:none!important;}';
-    document.head.appendChild(stl);
-    admBtn=document.createElement('button'); admBtn.className='pill-btn hdr-btn'; admBtn.id='lanHomeBtn'; admBtn.textContent='🔗 مزامنة الهاتفين';
-    admBtn.onclick=function(){ if(!curCode()) setCode(genCode()); box.style.display='block'; refreshUi(); if(!running) startSync(); };
-    cloudB.parentElement.insertBefore(admBtn,cloudB); }
+  /* 2026-11-28: زر مزامنة الهاتفين (LAN) كيبان دابا داخل لوحة الإدارة، ماشي فالواجهة الرئيسية */
+  var admBox=document.querySelector('#adminPanelOverlay .sheet-actions');
+  if(admBox){
+    admBtn=document.createElement('button'); admBtn.className='btn-secondary'; admBtn.id='lanHomeBtn';
+    admBtn.style.cssText='width:100%;background:linear-gradient(135deg,#ccfbf1,#fff);border:1.5px solid #0f766e;color:#0f766e;';
+    admBtn.textContent='🔗 مزامنة الهاتفين';
+    admBtn.onclick=function(){ try{ closeOverlay('adminPanelOverlay'); }catch(e){} if(!curCode()) setCode(genCode()); box.style.display='block'; refreshUi(); };
+    admBox.insertBefore(admBtn,admBox.firstChild);
+  }
+  /* 2026-11-28: زر «تشغيل» فالواجهة الرئيسية حدا 🔄 مزامنة الهاتفين — كيشغل/كيوقف المزامنة المحلية (نفس الروتر) وكيتطفى بوحدو من بعد 5 دقايق */
+  try{
+    var psb=document.getElementById('phoneSyncBtn');
+    if(psb && psb.parentNode && !document.getElementById('lanRunBtn')){
+      var stl=document.createElement('style'); stl.id='lanRunCss';
+      stl.textContent='#lanRunBtn{order:3;grid-column:1/2!important;font-size:12.5px!important;line-height:1.2!important;white-space:normal!important;padding:0 6px!important;text-align:center;background:linear-gradient(135deg,#ccfbf1,#e0f2fe)!important;color:#0f766e!important;border:1.5px solid #0f766e!important;}#lanRunBtn.lan-on{background:linear-gradient(135deg,#99f6e4,#fde68a)!important;border-color:#0d9488!important;animation:psPulse 1.6s ease-in-out infinite;}body.teacher-ui #lanRunBtn{grid-column:2/3!important;}';
+      document.head.appendChild(stl);
+      mainBtn=document.createElement('button'); mainBtn.className='pill-btn hdr-btn'; mainBtn.id='lanRunBtn'; mainBtn.type='button';
+      mainBtn.onclick=onMainClick;
+      psb.parentNode.insertBefore(mainBtn, psb.nextSibling);
+    }
+  }catch(e){ console.warn('lan main btn', e); }
   refreshUi();
-  /* 2026-11-28: ما كتبدا أبدا بوحدها — غير مللي كتكلك على خانة مزامنة الهاتفين */
+  /* 2026-11-28: ما كتبدا أبدا بوحدها — غير مللي كتكلك على «📶 تشغيل» فالواجهة الرئيسية */
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
 }catch(e){ console.warn('lansync init error',e); }
@@ -18724,6 +18757,154 @@ window.__liveSyncPull=pull;
   }
   setTimeout(function(){ idle(warmFonts); },1500);
   setTimeout(function(){ idle(warmLate,5000); },7000);
+})();
+</script>
+<script id="perfBoostV1">
+/* ⚡ 2026-11-28 — تخفيف التطبيق (إضافة معزولة، ما كتبدل حتى سلوك ولا بيانات):
+   1) وقت التمرير (scroll): كنوقفو الأنيميشن الدائرة وكنأجلو بناء الوصولات فالخلفية حتى يوقف التمرير والمس
+   2) بناء الوصل كيبدا غير فوقت هادئ (بلا تمرير ولا لمس)، ومرة وحدة لكل طالب (بلا تكرار)
+   3) الطلبة اللي باينين فالشاشة كيتسخن وصلهم الأول، ومللي كتفتح بطاقة طالب (تدوس على اسمو) وصلو كيتسخن فورا
+   4) تنظيف تلقائي لوصولات الكاش القديمة (أكثر من 36 ساعة — ما كيتستعملوش حيت البصمة فيها تاريخ اليوم) */
+(function(){
+'use strict';
+if(window.__perfBoostV1) return; window.__perfBoostV1 = 1;
+try{
+  var root = document.documentElement, scrolling = false, stT = null, wvT = null;
+  window.__userScrolling = false;
+
+  /* ── 1) كشف التمرير + إيقاف الأنيميشن وقتو ── */
+  function onScroll(){
+    if(!scrolling){ scrolling = true; window.__userScrolling = true; root.classList.add('is-scrolling'); }
+    clearTimeout(stT);
+    stT = setTimeout(function(){
+      scrolling = false; window.__userScrolling = false; root.classList.remove('is-scrolling');
+      try{ clearTimeout(wvT); wvT = setTimeout(warmVisible, 400); }catch(e){}
+    }, 180);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true, capture:true});
+  var css = document.createElement('style'); css.id = 'perfBoostCss';
+  css.textContent =
+    'html.is-scrolling .payment-box-btn,html.is-scrolling .payment-due-box,html.is-scrolling .payment-due-box .payment-emoji-move,'
+   +'html.is-scrolling .sync-blink-dot,html.is-scrolling #phoneSyncBtn.ps-on,html.is-scrolling #lanRunBtn.lan-on,'
+   +'html.is-scrolling .hol-deco,html.is-scrolling .hol-badge,html.is-scrolling .hol-glow::before,html.is-scrolling .hol-glow::after,'
+   +'html.is-scrolling .hol-extra,html.is-scrolling .cond-label.active .cond-emoji{animation-play-state:paused!important;}'
+   +'html.is-scrolling .card{transition:none!important;}';
+  (document.head || root).appendChild(css);
+
+  /* ── 2) انتظار وقت هادئ قبل أي بناء ثقيل ── */
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function inputPending(){ try{ return !!(navigator.scheduling && navigator.scheduling.isInputPending && navigator.scheduling.isInputPending()); }catch(e){ return false; } }
+  function idleSlot(){ return new Promise(function(r){ if(window.requestIdleCallback) requestIdleCallback(function(){ r(); }, {timeout:1500}); else setTimeout(r, 60); }); }
+  async function calm(ctx){
+    for(var k = 0; k < 200; k++){
+      if(ctx && ctx.urgent) return;
+      if(!window.__userScrolling && !inputPending()){
+        await idleSlot();
+        if(ctx && ctx.urgent) return;
+        if(!window.__userScrolling && !inputPending()) return;
+      }
+      await sleep(250);
+    }
+  }
+
+  /* ── 3) تغليف prewarmStudentCards: بلا تكرار + فوقت هادئ ── */
+  var origPre = window.prewarmStudentCards, inflight = {};
+  function isWarm(s){
+    try{ return typeof warmIdxHas === 'function' && typeof receiptCardFingerprint === 'function' && warmIdxHas(s.id, 'receipt', receiptCardFingerprint(s)); }
+    catch(e){ return false; }
+  }
+  function runWarm(s, urgent){
+    var id = s.id, ent = inflight[id];
+    if(ent){ if(urgent) ent.ctx.urgent = true; return ent.p; }
+    var ctx = {urgent: !!urgent};
+    var p = (async function(){
+      if(!isWarm(s)) await calm(ctx);
+      return origPre.call(window, s);
+    })();
+    inflight[id] = {p: p, ctx: ctx};
+    var done = function(){ if(inflight[id] && inflight[id].p === p) delete inflight[id]; };
+    p.then(done, done);
+    return p;
+  }
+  if(typeof origPre === 'function'){
+    window.prewarmStudentCards = function(s){
+      if(!s || !s.id) return origPre.apply(this, arguments);
+      return runWarm(s, false);
+    };
+  }
+  function studentById(id){ try{ return students.find(function(x){ return x && x.id === id; }); }catch(e){ return null; } }
+
+  /* الطلبة الباينين فالشاشة: وصلهم الأول */
+  function visibleIds(max){
+    var out = [];
+    try{
+      if(typeof _studentCardNodes === 'undefined') return out;
+      var vh = window.innerHeight || 800;
+      _studentCardNodes.forEach(function(node, id){
+        if(out.length >= max || !node || !node.isConnected) return;
+        var r = node.getBoundingClientRect();
+        if(r.height > 0 && r.bottom > 0 && r.top < vh) out.push(id);
+      });
+    }catch(e){}
+    return out;
+  }
+  function warmVisible(){
+    try{
+      if(document.visibilityState === 'hidden' || typeof origPre !== 'function') return;
+      visibleIds(10).forEach(function(id){ var s = studentById(id); if(s && !isWarm(s)) runWarm(s, false); });
+    }catch(e){}
+  }
+
+  /* مللي تتفتح بطاقة الطالب (قبل ما يضغط على «وصل») كنسخنو وصلو فورا */
+  var origTR = window.toggleReveal;
+  if(typeof origTR === 'function'){
+    window.toggleReveal = function(id){
+      var r = origTR.apply(this, arguments);
+      try{ var s = studentById(id); if(s && !isWarm(s)) runWarm(s, true); }catch(e){}
+      return r;
+    };
+  }
+
+  /* ── 4) تنظيف تلقائي لوصولات الكاش القديمة ── */
+  async function pruneStaleReceipts(){
+    try{
+      if(typeof mcacheOpen !== 'function') return;
+      var stampKey = 'perfStaleReceiptPruneV1', last = Number(localStorage.getItem(stampKey) || 0);
+      if(last && Date.now() - last < 6*3600*1000) return;
+      var db = await mcacheOpen(); if(!db) return;
+      localStorage.setItem(stampKey, String(Date.now()));
+      var cutoff = Date.now() - 36*3600*1000;
+      await new Promise(function(resolve){
+        try{
+          var tx = db.transaction('cards', 'readwrite'), st = tx.objectStore('cards'), req = st.openCursor();
+          req.onsuccess = function(){
+            var c = req.result; if(!c) return;
+            try{ var k = String(c.key), v = c.value; if(k.indexOf(':receipt:') > 0 && v && v.savedAt && v.savedAt < cutoff) c.delete(); }catch(e){}
+            c.continue();
+          };
+          tx.oncomplete = resolve; tx.onerror = resolve; tx.onabort = resolve;
+        }catch(e){ resolve(); }
+      });
+    }catch(e){}
+  }
+
+  /* ── جدولة: تنظيف كل 6 ساعات + إعادة تسخين الوصولات إلا تبدل النهار والتطبيق مفتوح ── */
+  var lastDay = (typeof isoDate === 'function') ? isoDate(new Date()) : '';
+  if(typeof __taskScheduler === 'object' && __taskScheduler && typeof __taskScheduler.register === 'function'){
+    __taskScheduler.register('perfStaleReceipts', 6*3600*1000, pruneStaleReceipts);
+    __taskScheduler.register('perfRewarmNewDay', 5*60*1000, function(){
+      try{
+        if(typeof isoDate !== 'function') return;
+        var d = isoDate(new Date());
+        if(d !== lastDay && document.visibilityState === 'visible' && typeof warmAllStudentNamesOnly === 'function'){ lastDay = d; warmAllStudentNamesOnly(); }
+      }catch(e){}
+    });
+  }
+  window.addEventListener('load', function(){
+    setTimeout(function(){ try{ pruneStaleReceipts(); }catch(e){} }, 25000);
+    setTimeout(warmVisible, 8000);
+  });
+}catch(e){ try{ console.warn('perfBoost init error', e); }catch(_){} }
 })();
 </script>
 </body>
