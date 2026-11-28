@@ -1,5 +1,5 @@
 importScripts('./zip.min.js');
-const CACHE_VERSION = 'v23-wa-single-report';
+const CACHE_VERSION = 'v26-rawd-report';
 const CACHE_NAME = 'tatbi3-taliba-' + CACHE_VERSION;
 
 const APP_SHELL = [

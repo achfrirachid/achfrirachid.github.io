@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0b3a6f">
+<meta name="theme-color" content="#1b7a4d">
 <script>try{if(localStorage.getItem('appAutoLockEnabledV1')===null&&(localStorage.getItem('ownerPhoneVerifiedV2:rachid')==='1'||localStorage.getItem('ownerPhoneVerifiedV2:aicha')==='1'))localStorage.setItem('appAutoLockEnabledV1','1');if(localStorage.getItem('appAutoLockEnabledV1')==='1')document.documentElement.classList.add('pre-lock');}catch(e){}</script>
 <style>html.pre-lock body{background:#0e6b52!important;}html.pre-lock body>*:not(#appLockOverlay){visibility:hidden!important;}</style>
 <title>تتبع دفوعات الطلبة</title>
@@ -531,55 +531,17 @@ header{padding:6px 12px 12px!important;}
 body::before{opacity:.22!important;}
 .sec-card.sc-rawd::before,.sec-card.sc-daam::before{position:absolute;left:10px;top:8px;font-size:15px;opacity:.7;} .sc-rawd::before{content:"🌸🌼";} .sc-daam::before{content:"✨🌷";}
 </style>
-<style id="govUiCss">
-/* ===== واجهة بحال تطبيقات الإدارات (أزرق كحلي + أبيض، تصميم رسمي مسطح) ===== */
-:root:not([data-theme="dark"]){--gov-navy:#0b3a6f;--gov-blue:#1459a8;--gov-line:#d3dce8;--gov-bg:#eef2f7;--gov-teal:#0e7c86;--gov-royal:#1d4ed8;}
-html.pre-lock body{background:#0b3a6f!important;}
-:root:not([data-theme="dark"])::before{background:var(--gov-bg)!important;}
-:root:not([data-theme="dark"]) body{background:var(--gov-bg)!important;}
-body::before{display:none!important;}
-:root:not([data-theme="dark"]) .lock-screen{background:linear-gradient(180deg,#0b3a6f,#14518f)!important;}
-
-/* الهيدر */
-:root:not([data-theme="dark"]) header{background:linear-gradient(180deg,#0b3a6f 0%,#14518f 100%)!important;border-radius:0!important;padding:10px 12px 14px!important;box-shadow:0 3px 10px rgba(11,58,111,.35)!important;border-bottom:4px solid transparent!important;border-image:linear-gradient(90deg,#c1272d 0 50%,#006233 50% 100%) 1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
-:root:not([data-theme="dark"]) header::before{content:"🏛️  جمعية المعرفة — تتبع دفوعات الطلبة";position:relative!important;display:block!important;inset:auto!important;height:auto!important;opacity:1!important;background:none!important;color:#fff;font-weight:800;font-size:15px;text-align:center;padding:2px 0 10px;border-bottom:1px solid rgba(255,255,255,.22);margin-bottom:10px;pointer-events:none;}
-.hdr-flowers,.hol-deco{display:none!important;}
-.hdr-grid{gap:8px!important;}
-:root:not([data-theme="dark"]) .hdr-grid .income-card,:root:not([data-theme="dark"]) .hdr-grid .stat,:root:not([data-theme="dark"]) .hdr-grid .gal-card,:root:not([data-theme="dark"]) .hdr-grid .hol-card{background:#fff!important;border:1px solid var(--gov-line)!important;border-radius:10px!important;box-shadow:none!important;min-height:72px!important;}
-.hdr-grid .income-card::after,.hdr-grid .stat::after{display:none!important;}
-:root:not([data-theme="dark"]) .hdr-grid .income-card.today{border-inline-start:5px solid #15803d!important;}
-:root:not([data-theme="dark"]) .hdr-grid .income-card.month{border-inline-start:5px solid var(--gov-blue)!important;}
-.hdr-grid .income-label{color:#475569!important;font-size:12.5px!important;}
-.hdr-grid .income-value{font-size:22px!important;text-align:center!important;}
-.hol-name{color:var(--gov-navy)!important;} .hol-days b{color:var(--gov-blue)!important;} .hol-days{background:#eef3fa!important;border-radius:8px!important;color:var(--gov-navy)!important;}
-:root:not([data-theme="dark"]) .hdr-btn{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:8px!important;box-shadow:none!important;font-weight:700;}
-
-/* شريط الإحصائيات */
-:root:not([data-theme="dark"]) .stats{background:#fff!important;border:1px solid var(--gov-line);border-radius:10px!important;box-shadow:none!important;backdrop-filter:none!important;margin:12px 12px 0!important;}
-.stats .stat b{font-size:24px!important;}
-.stats .stat::after{height:3px!important;border-radius:0!important;}
-
-/* عنوان الأقسام */
-:root:not([data-theme="dark"]) .sec-title{font-size:18px!important;color:var(--gov-navy)!important;margin:16px 12px 10px!important;padding-inline-start:10px;border-inline-start:5px solid var(--gov-blue);}
-
-/* بطاقتا الروض ودروس الدعم */
-.sec-grid{gap:10px!important;padding:0 12px!important;}
-:root:not([data-theme="dark"]) .sec-card{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--gov-line)!important;border-top:6px solid var(--gov-blue)!important;border-radius:10px!important;padding:14px 12px 0!important;box-shadow:0 2px 6px rgba(11,58,111,.10)!important;text-align:center;}
-.sec-card::after{display:none!important;}
-:root:not([data-theme="dark"]) .sc-rawd{border-top-color:var(--gov-teal)!important;}
-:root:not([data-theme="dark"]) .sc-daam{border-top-color:var(--gov-royal)!important;}
-:root:not([data-theme="dark"]) .sec-name,:root:not([data-theme="dark"]) .sec-name.sec-big{font-size:19px!important;font-weight:800!important;color:var(--gov-navy)!important;margin-bottom:6px!important;}
-.sec-count{font-size:13px!important;color:#475569!important;margin:0 0 10px!important;}
-.sec-count b{display:block;font-size:34px!important;line-height:1.1;margin:0 0 2px!important;}
-:root:not([data-theme="dark"]) .sc-rawd .sec-count b{color:var(--gov-teal)!important;}
-:root:not([data-theme="dark"]) .sc-daam .sec-count b{color:var(--gov-royal)!important;}
-.sec-sub{display:block;margin:0 -12px;padding:10px 6px;border-top:1px solid var(--gov-line);background:#f4f7fb;font-size:13.5px!important;font-weight:700;color:var(--gov-blue)!important;border-radius:0 0 9px 9px;}
-:root:not([data-theme="dark"]) .sec-card.sel{background:#eaf2fc!important;border-color:var(--gov-blue)!important;border-width:2px!important;border-top-width:6px!important;}
-.sec-card.sel .sec-chk{background:var(--gov-blue)!important;border-radius:5px!important;}
-.sec-card.sel .sec-sub{background:var(--gov-blue);color:#fff!important;}
-
-/* بطاقات الطلبة */
-:root:not([data-theme="dark"]) .card{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--gov-line)!important;border-radius:10px!important;box-shadow:0 1px 4px rgba(11,58,111,.08)!important;}
+<style id="softUiCss">
+#phoneSyncBtn{order:2;grid-column:1/4;background:linear-gradient(135deg,#dcfce7,#fce7f3)!important;color:#166534!important;border:1.5px solid #22c55e!important;}
+#phoneSyncBtn.ps-on{background:linear-gradient(135deg,#bbf7d0,#fde68a)!important;border-color:#16a34a!important;animation:psPulse 1.6s ease-in-out infinite;}
+@keyframes psPulse{0%,100%{box-shadow:0 5px 12px rgba(34,197,94,.25);}50%{box-shadow:0 5px 18px rgba(34,197,94,.55);}}
+.sec-count b{display:block;font-size:32px!important;line-height:1.1;}
+.sec-sub{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);font-weight:700;font-size:13px!important;}
+.sc-rawd .sec-sub{color:#7a4fb0;} .sc-daam .sec-sub{color:#2f5f9e;}
+</style>
+<style id="speedCss2">
+.list .card{content-visibility:auto;contain-intrinsic-size:auto 96px;}
+.card,.stats,.sec-card,header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 </style>
 </head>
 <body>
@@ -795,6 +757,7 @@ body::before{display:none!important;}
     <span id="cloudPendingBadge" onclick="showCloudPendingDetails();" title="عدد الطلبة/التعديلات اللي مازال ما تأكدش دخولها لكل السحابات" style="display:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;flex-shrink:0;align-self:center;">0</span>
     </div>
     <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
+    <button class="pill-btn hdr-btn" id="phoneSyncBtn" onclick="togglePhoneSync()">🔄 مزامنة الهاتفين 📱📱</button>
     <button class="pill-btn hdr-btn" id="adminMainBtn" onclick="openAdminPanel()">🗂️ الإدارة 😄</button>
     <button class="hdr-btn" id="hdrBellBtn" aria-label="التنبيهات" onclick="try{enableAndroidNotifications()}catch(e){}">🔔</button>
   </div>
@@ -990,12 +953,13 @@ body::before{display:none!important;}
 <div class="overlay overlay-full" id="birthDateReportOverlay">
   <div class="sheet">
     <h2 style="text-align:center;color:#1b8a4d;margin-bottom:2px;">🏫 جمعية المعرفة</h2>
-    <p style="text-align:center;color:#1b8a4d;font-weight:700;font-size:13.5px;margin:0 0 2px;">🎂 تقرير الطلبة — تواريخ الازدياد</p>
+    <p style="text-align:center;color:#1b8a4d;font-weight:700;font-size:13.5px;margin:0 0 2px;">🎂 تقرير طلبة الروض — تواريخ الازدياد</p>
     <div id="birthDateReportCount" style="text-align:center;font-size:12px;color:var(--sub);margin-bottom:12px;"></div>
     <div id="birthDateReportTableWrap" style="max-height:70vh;overflow:auto;border:1px solid var(--border);border-radius:14px;margin-bottom:14px;"
          oncontextmenu="return false"
          onpointerdown="lpStart(event,null,'birthDateReport')" onpointermove="lpMove(event)" onpointerup="lpEnd(event)" onpointercancel="lpEnd(event)" onpointerleave="lpEnd(event)"></div>
     <div class="sheet-actions" style="margin-top:10px;">
+      <button class="btn-secondary" style="width:100%;margin-bottom:8px;background:linear-gradient(135deg,#f1e9fd,#fff);border:1.5px solid #7c3aed;color:#6d28d9;" onclick="exportRawdReportFile()">⬇️ تحميل ملف طلبة الروض</button>
       <button class="btn-secondary" style="width:100%;" onclick="closeOverlay('birthDateReportOverlay')">إغلاق</button>
     </div>
   </div>
@@ -5431,8 +5395,11 @@ function getStudentsWithBirthDate(){
 // (عنوان "جمعية المعرفة" بلا ما يبان عنوان التطبيق "تتبع الطلبة")، الأعمدة:
 // الاسم / تاريخ الازدياد / هاتف ولي الأمر / رقم مسار — وكيبدا الجدول من
 // اليمين بعمود الأسماء (RTL).
+function getRawdReportList(){
+  try{ return (students||[]).filter(s => s && s.group === 'rawd'); }catch(e){ return []; }
+}
 function buildBirthDateReportTableOnlyHtml(){
-  const list = getStudentsWithBirthDate();
+  const list = getRawdReportList();
   const rows = list.map((s, index) => {
     const rowBg = index % 2 === 0 ? '#ffffff' : '#f9fafb';
     return `<tr style="background:${rowBg};">
@@ -5449,13 +5416,35 @@ function buildBirthDateReportTableOnlyHtml(){
       <th style="background:#1b8a4d; color:#fff; padding:10px 6px; text-align:center; font-size:13px;">هاتف ولي الأمر</th>
       <th style="background:#1b8a4d; color:#fff; padding:10px 6px; text-align:center; font-size:13px;">رقم مسار</th>
     </tr></thead>
-    <tbody>${rows || '<tr><td colspan="4" style="text-align:center;padding:18px;color:#6b7280;">ماكاين حتى طالب مدخل ليه تاريخ الازدياد</td></tr>'}</tbody>
+    <tbody>${rows || '<tr><td colspan="4" style="text-align:center;padding:18px;color:#6b7280;">ماكاين حتى طالب فالروض</td></tr>'}</tbody>
   </table>`;
 }
+async function exportRawdReportFile(){
+  const list = getRawdReportList();
+  if(!list.length){ toast('⚠️ ماكاين حتى طالب فالروض'); return; }
+  const headers = ['الاسم الكامل','تاريخ الازدياد','يوم الالتحاق','هاتف ولي الأمر','رقم مسار','رقم التسجيل','المبلغ الشهري'];
+  const data = list.map(s => [s.name||'', isoToDisplay(s.birthDate)||'', isoToDisplay(s.startDate)||'', s.phone||'', s.masarId||'', s.regId||'', s.monthlyAmount||'']);
+  const stamp = isoDate(new Date());
+  try{
+    if(typeof XLSX !== 'undefined'){
+      const ws = XLSX.utils.aoa_to_sheet([['جمعية المعرفة'],['طلبة الروض'],['تاريخ التقرير: ' + new Date().toLocaleString('ar-MA')],[],headers,...data]);
+      if(!ws['!views']) ws['!views'] = []; ws['!views'].push({ RTL: true });
+      ws['!cols'] = headers.map((h,i)=>({ wch: Math.max(h.length, ...data.map(r=>String(r[i]||'').length)) + 4 }));
+      ws['!merges'] = [0,1,2].map(r=>({ s:{r:r,c:0}, e:{r:r,c:headers.length-1} }));
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'طلبة الروض');
+      const buf = XLSX.write(wb, { type:'array', bookType:'xlsx' });
+      await saveExportFileToDevice(`طلبة_الروض_${stamp}.xlsx`, new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    } else {
+      const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+      const csv = [headers, ...data].map(r=>r.map(q).join(',')).join('\r\n');
+      await saveExportFileToDevice(`طلبة_الروض_${stamp}.csv`, new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8;' }));
+    }
+  }catch(e){ console.error('exportRawdReportFile', e); toast('⚠️ ماقدرناش نصاوبو الملف'); }
+}
 function openBirthDateReportOverlay(){
-  const list = getStudentsWithBirthDate();
+  const list = getRawdReportList();
   const countEl = document.getElementById('birthDateReportCount');
-  countEl.textContent = `📊 عدد الطلبة اللي عندهم تاريخ الازدياد: ${list.length}`;
+  countEl.textContent = `🧸 عدد طلبة الروض: ${list.length}`;
   document.getElementById('birthDateReportTableWrap').innerHTML = buildBirthDateReportTableOnlyHtml();
   document.getElementById('birthDateReportOverlay').classList.add('open');
 }
@@ -12105,7 +12094,7 @@ function getOwnerExpectedPhone(role){
   return normalizeMoroccanPhone(OWNER_PHONE_BY_ROLE[role] || '');
 }
 // ===== كود الدخول الثانوي (طبقة 2 بعد تطابق الرقم) — مخزن كهاش SHA-256 فقط، بلا نص صريح =====
-const SECONDARY_CODE_HASH = 'f29e9aa3714cc75b880c8ef606d141ef8cbbfab58f514050ac15f23e9aad444d';
+const SECONDARY_CODE_HASH = '74ef5d58480a57a9bc0dbcaac5e0ebf8e54816bb295608bf163d96261888b7ae';
 const SECONDARY_ATTEMPTS_KEY = 'secCodeAttemptsV1';
 const SECONDARY_MAX_ATTEMPTS = 5;
 const SECONDARY_LOCK_MS = 5 * 60 * 1000;
@@ -15630,7 +15619,7 @@ if('serviceWorker' in navigator){
     window.location.reload();
   });
   window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js?v=v25-receipt-president').then(reg=>{
+    navigator.serviceWorker.register('sw.js?v=v26-rawd-report').then(reg=>{
       reg.update().catch(()=>{});
       
     }).catch(()=>{
@@ -18652,5 +18641,90 @@ window.__liveSyncPull=pull;
 })();
 </script>
 
+<script id="phoneSyncModule">
+/* 🔄 مزامنة الهاتفين (يدوية): كتبقى خدامة 5 دقايق بسرعة، من بعد كتوقف وحدها */
+(function(){
+  'use strict';
+  var DURATION = 5*60*1000, TICK = 3000;
+  var active=false, endAt=0, tickT=null, cdT=null, pushT=null, busy=false, lastRemoteTs=null, lastDelLen=null;
+  function btn(){ return document.getElementById('phoneSyncBtn'); }
+  function say(m){ try{ toast(m); }catch(e){} }
+  function ready(){ try{ return !!(fbDb && fbAuth && fbAuth.currentUser) && navigator.onLine; }catch(e){ return false; } }
+  function setLabel(){
+    var b=btn(); if(!b) return;
+    if(!active){ b.innerHTML='🔄 مزامنة الهاتفين 📱📱'; b.classList.remove('ps-on'); return; }
+    var left=Math.max(0,endAt-Date.now()), m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    b.innerHTML='⏳ كنزامنو… '+m+':'+(s<10?'0':'')+s+' ⏹️ إيقاف'; b.classList.add('ps-on');
+  }
+  async function pullNow(){ try{ if(typeof window.__liveSyncPull==='function') await window.__liveSyncPull(); }catch(e){} }
+  async function pushNow(){
+    if(!ready()) return;
+    try{ await fbUploadBackup(false); }catch(e){ console.warn('phoneSync push',e); }
+    try{ var sn=await fbDb.ref('users/'+currentDataUid+'/updatedAt').get(); lastRemoteTs=sn.val()||0; }catch(e){}
+  }
+  function schedulePush(){ if(!active) return; clearTimeout(pushT); pushT=setTimeout(function(){ if(active) pushNow(); },1200); }
+  async function cycle(){
+    if(!active || busy) return;
+    if(Date.now()>=endAt){ stop(true); return; }
+    if(!ready()) return;
+    busy=true;
+    try{
+      var base='users/'+currentDataUid;
+      var r=await Promise.all([ fbDb.ref(base+'/updatedAt').get(), fbDb.ref(base+'/deletedLog').get() ]);
+      var ts=r[0].val()||0, dl=r[1].exists()?JSON.stringify(r[1].val()).length:0;
+      if(lastRemoteTs===null){ lastRemoteTs=ts; lastDelLen=dl; }
+      else if(ts!==lastRemoteTs || dl!==lastDelLen){ lastRemoteTs=ts; lastDelLen=dl; await pullNow(); }
+    }catch(e){ console.warn('phoneSync tick',e); }
+    busy=false;
+  }
+  var PAIR_HASH='f29e9aa3714cc75b880c8ef606d141ef8cbbfab58f514050ac15f23e9aad444d', PAIR_KEY='phoneSyncPairOkV1';
+  async function pairOk(){
+    try{ if(localStorage.getItem(PAIR_KEY)===PAIR_HASH) return true; }catch(e){}
+    var c=null; try{ c=await askCodeAsync('🔗 دخل كود ربط الهاتفين'); }catch(e){}
+    if(!c) return false;
+    var h=''; try{ h=await sha256Hex(String(c).trim()); }catch(e){}
+    if(h!==PAIR_HASH){ say('⛔ كود الربط غالط'); return false; }
+    try{ localStorage.setItem(PAIR_KEY,PAIR_HASH); }catch(e){}
+    return true;
+  }
+  async function start(){
+    if(!(await pairOk())) return;
+    if(!ready()){ say('⚠️ تأكد من النت وأن Firebase تّصل، وعاود'); return; }
+    active=true; endAt=Date.now()+DURATION; lastRemoteTs=null; lastDelLen=null;
+    setLabel(); say('🔄 بدات مزامنة الهاتفين — 5 دقايق');
+    clearInterval(cdT); cdT=setInterval(setLabel,1000);
+    clearInterval(tickT); tickT=setInterval(cycle,TICK);
+    busy=true;
+    try{ await pullNow(); await pushNow(); say('✅ الهاتف دابا متزامن — كل تعديل غادي يوصل للهاتف الآخر'); }catch(e){}
+    busy=false;
+  }
+  function stop(auto){
+    active=false; clearInterval(tickT); clearInterval(cdT); clearTimeout(pushT); setLabel();
+    say(auto ? '⏹️ سالات المزامنة (5 دقايق). دوس الزر باش تبدا من جديد' : '⏹️ تّوقفات مزامنة الهاتفين');
+  }
+  window.togglePhoneSync=function(){ if(active) stop(false); else start(); };
+  var _s=window.save;
+  if(typeof _s==='function'){ window.save=function(){ var r=_s.apply(this,arguments); try{ schedulePush(); }catch(e){} return r; }; }
+  document.addEventListener('visibilitychange',function(){ if(active && document.visibilityState==='visible') setTimeout(cycle,300); });
+  window.addEventListener('online',function(){ if(active) setTimeout(function(){ pullNow().then(pushNow); },1000); });
+})();
+</script>
+<script id="speedBoost2">
+(function(){
+  function idle(fn,t){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:t||3000}); else setTimeout(fn,500); }
+  /* تسخين خط الإيموجي/العربية فالـ canvas: أول رسم كيتأخر، هكا كيوجد قبل أول وصل */
+  function warmFonts(){ try{ var c=document.createElement('canvas'); c.width=c.height=64; var x=c.getContext('2d'); x.direction='rtl'; x.font='bold 18px "Segoe UI", Tahoma, Arial, sans-serif'; x.fillText('📆❌✅💰🧾🧸📖 الأشهر خالصة',2,30); x.font='16px "Segoe UI", Tahoma, Arial, sans-serif'; x.fillText('0123456789 درهم',2,50); }catch(e){} }
+  /* تسخين الوصولات ديال المتأخرين أولا (هوما اللي كيخلصو وكيخرج ليهم الوصل) */
+  function warmLate(){
+    try{
+      if(typeof students==='undefined'||typeof backgroundTasks==='undefined'||!backgroundTasks||typeof prewarmStudentCards!=='function') return;
+      students.filter(function(s){ try{ return s && computeStatus(s).status==='late'; }catch(e){ return false; } }).slice(0,15)
+        .forEach(function(s){ try{ backgroundTasks.push(function(){ return prewarmStudentCards(s); }); }catch(e){} });
+    }catch(e){}
+  }
+  setTimeout(function(){ idle(warmFonts); },1500);
+  setTimeout(function(){ idle(warmLate,5000); },7000);
+})();
+</script>
 </body>
 </html>
