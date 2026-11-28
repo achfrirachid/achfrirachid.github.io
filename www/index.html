@@ -431,7 +431,8 @@ header{position:relative!important;padding:6px 12px 12px!important;border-radius
 .search-wrap{padding-top:8px;}
 </style>
 <style id="homeV2Css">
-:root:not([data-theme="dark"]) body{background:linear-gradient(180deg,#edf3f6 0%,#e9f0ec 38%,#eadfca 78%,#cfae82 100%) fixed!important;}
+:root:not([data-theme="dark"]) body{background:transparent!important;}
+:root:not([data-theme="dark"])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#edf3f6 0%,#e9f0ec 38%,#eadfca 78%,#cfae82 100%);}
 header{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(236,244,247,.95))!important;border-radius:0 0 34px 34px!important;padding:10px 14px 16px!important;overflow:hidden;}
 header::before{content:"";position:absolute;inset:0 0 auto 0;height:70px;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Cg fill='%238a9a5b'%3E%3Cellipse cx='20' cy='14' rx='16' ry='6' transform='rotate(35 20 14)'/%3E%3Cellipse cx='44' cy='30' rx='16' ry='6' transform='rotate(55 44 30)'/%3E%3Cellipse cx='14' cy='38' rx='14' ry='5' transform='rotate(-20 14 38)' fill='%23d9b96a'/%3E%3C/g%3E%3C/svg%3E") no-repeat left top,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Cg fill='%23c9ced6'%3E%3Cellipse cx='70' cy='14' rx='16' ry='6' transform='rotate(-35 70 14)'/%3E%3Cellipse cx='46' cy='30' rx='16' ry='6' transform='rotate(-55 46 30)'/%3E%3Cellipse cx='76' cy='38' rx='14' ry='5' transform='rotate(20 76 38)' fill='%23d9b96a'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top;}
 .hdr-flowers{position:relative;}
@@ -529,6 +530,18 @@ header{padding:6px 12px 12px!important;}
 .sec-card.sc-rawd::after,.sec-card.sc-daam::after{font-size:46px;}
 body::before{opacity:.22!important;}
 .sec-card.sc-rawd::before,.sec-card.sc-daam::before{position:absolute;left:10px;top:8px;font-size:15px;opacity:.7;} .sc-rawd::before{content:"🌸🌼";} .sc-daam::before{content:"✨🌷";}
+</style>
+<style id="softUiCss">
+#phoneSyncBtn{order:2;grid-column:1/4;background:linear-gradient(135deg,#dcfce7,#fce7f3)!important;color:#166534!important;border:1.5px solid #22c55e!important;}
+#phoneSyncBtn.ps-on{background:linear-gradient(135deg,#bbf7d0,#fde68a)!important;border-color:#16a34a!important;animation:psPulse 1.6s ease-in-out infinite;}
+@keyframes psPulse{0%,100%{box-shadow:0 5px 12px rgba(34,197,94,.25);}50%{box-shadow:0 5px 18px rgba(34,197,94,.55);}}
+.sec-count b{display:block;font-size:32px!important;line-height:1.1;}
+.sec-sub{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);font-weight:700;font-size:13px!important;}
+.sc-rawd .sec-sub{color:#7a4fb0;} .sc-daam .sec-sub{color:#2f5f9e;}
+</style>
+<style id="speedCss2">
+.list .card{content-visibility:auto;contain-intrinsic-size:auto 96px;}
+.card,.stats,.sec-card,header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 </style>
 </head>
 <body>
@@ -744,6 +757,7 @@ body::before{opacity:.22!important;}
     <span id="cloudPendingBadge" onclick="showCloudPendingDetails();" title="عدد الطلبة/التعديلات اللي مازال ما تأكدش دخولها لكل السحابات" style="display:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;flex-shrink:0;align-self:center;">0</span>
     </div>
     <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
+    <button class="pill-btn hdr-btn" id="phoneSyncBtn" onclick="togglePhoneSync()">🔄 مزامنة الهاتفين 📱📱</button>
     <button class="pill-btn hdr-btn" id="adminMainBtn" onclick="openAdminPanel()">🗂️ الإدارة 😄</button>
     <button class="hdr-btn" id="hdrBellBtn" aria-label="التنبيهات" onclick="try{enableAndroidNotifications()}catch(e){}">🔔</button>
   </div>
@@ -939,12 +953,13 @@ body::before{opacity:.22!important;}
 <div class="overlay overlay-full" id="birthDateReportOverlay">
   <div class="sheet">
     <h2 style="text-align:center;color:#1b8a4d;margin-bottom:2px;">🏫 جمعية المعرفة</h2>
-    <p style="text-align:center;color:#1b8a4d;font-weight:700;font-size:13.5px;margin:0 0 2px;">🎂 تقرير الطلبة — تواريخ الازدياد</p>
+    <p style="text-align:center;color:#1b8a4d;font-weight:700;font-size:13.5px;margin:0 0 2px;">🎂 تقرير طلبة الروض — تواريخ الازدياد</p>
     <div id="birthDateReportCount" style="text-align:center;font-size:12px;color:var(--sub);margin-bottom:12px;"></div>
     <div id="birthDateReportTableWrap" style="max-height:70vh;overflow:auto;border:1px solid var(--border);border-radius:14px;margin-bottom:14px;"
          oncontextmenu="return false"
          onpointerdown="lpStart(event,null,'birthDateReport')" onpointermove="lpMove(event)" onpointerup="lpEnd(event)" onpointercancel="lpEnd(event)" onpointerleave="lpEnd(event)"></div>
     <div class="sheet-actions" style="margin-top:10px;">
+      <button class="btn-secondary" style="width:100%;margin-bottom:8px;background:linear-gradient(135deg,#f1e9fd,#fff);border:1.5px solid #7c3aed;color:#6d28d9;" onclick="exportRawdReportFile()">⬇️ تحميل ملف طلبة الروض</button>
       <button class="btn-secondary" style="width:100%;" onclick="closeOverlay('birthDateReportOverlay')">إغلاق</button>
     </div>
   </div>
@@ -5380,8 +5395,11 @@ function getStudentsWithBirthDate(){
 // (عنوان "جمعية المعرفة" بلا ما يبان عنوان التطبيق "تتبع الطلبة")، الأعمدة:
 // الاسم / تاريخ الازدياد / هاتف ولي الأمر / رقم مسار — وكيبدا الجدول من
 // اليمين بعمود الأسماء (RTL).
+function getRawdReportList(){
+  try{ return (students||[]).filter(s => s && s.group === 'rawd'); }catch(e){ return []; }
+}
 function buildBirthDateReportTableOnlyHtml(){
-  const list = getStudentsWithBirthDate();
+  const list = getRawdReportList();
   const rows = list.map((s, index) => {
     const rowBg = index % 2 === 0 ? '#ffffff' : '#f9fafb';
     return `<tr style="background:${rowBg};">
@@ -5398,13 +5416,35 @@ function buildBirthDateReportTableOnlyHtml(){
       <th style="background:#1b8a4d; color:#fff; padding:10px 6px; text-align:center; font-size:13px;">هاتف ولي الأمر</th>
       <th style="background:#1b8a4d; color:#fff; padding:10px 6px; text-align:center; font-size:13px;">رقم مسار</th>
     </tr></thead>
-    <tbody>${rows || '<tr><td colspan="4" style="text-align:center;padding:18px;color:#6b7280;">ماكاين حتى طالب مدخل ليه تاريخ الازدياد</td></tr>'}</tbody>
+    <tbody>${rows || '<tr><td colspan="4" style="text-align:center;padding:18px;color:#6b7280;">ماكاين حتى طالب فالروض</td></tr>'}</tbody>
   </table>`;
 }
+async function exportRawdReportFile(){
+  const list = getRawdReportList();
+  if(!list.length){ toast('⚠️ ماكاين حتى طالب فالروض'); return; }
+  const headers = ['الاسم الكامل','تاريخ الازدياد','يوم الالتحاق','هاتف ولي الأمر','رقم مسار','رقم التسجيل','المبلغ الشهري'];
+  const data = list.map(s => [s.name||'', isoToDisplay(s.birthDate)||'', isoToDisplay(s.startDate)||'', s.phone||'', s.masarId||'', s.regId||'', s.monthlyAmount||'']);
+  const stamp = isoDate(new Date());
+  try{
+    if(typeof XLSX !== 'undefined'){
+      const ws = XLSX.utils.aoa_to_sheet([['جمعية المعرفة'],['طلبة الروض'],['تاريخ التقرير: ' + new Date().toLocaleString('ar-MA')],[],headers,...data]);
+      if(!ws['!views']) ws['!views'] = []; ws['!views'].push({ RTL: true });
+      ws['!cols'] = headers.map((h,i)=>({ wch: Math.max(h.length, ...data.map(r=>String(r[i]||'').length)) + 4 }));
+      ws['!merges'] = [0,1,2].map(r=>({ s:{r:r,c:0}, e:{r:r,c:headers.length-1} }));
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'طلبة الروض');
+      const buf = XLSX.write(wb, { type:'array', bookType:'xlsx' });
+      await saveExportFileToDevice(`طلبة_الروض_${stamp}.xlsx`, new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    } else {
+      const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+      const csv = [headers, ...data].map(r=>r.map(q).join(',')).join('\r\n');
+      await saveExportFileToDevice(`طلبة_الروض_${stamp}.csv`, new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8;' }));
+    }
+  }catch(e){ console.error('exportRawdReportFile', e); toast('⚠️ ماقدرناش نصاوبو الملف'); }
+}
 function openBirthDateReportOverlay(){
-  const list = getStudentsWithBirthDate();
+  const list = getRawdReportList();
   const countEl = document.getElementById('birthDateReportCount');
-  countEl.textContent = `📊 عدد الطلبة اللي عندهم تاريخ الازدياد: ${list.length}`;
+  countEl.textContent = `🧸 عدد طلبة الروض: ${list.length}`;
   document.getElementById('birthDateReportTableWrap').innerHTML = buildBirthDateReportTableOnlyHtml();
   document.getElementById('birthDateReportOverlay').classList.add('open');
 }
@@ -15579,7 +15619,7 @@ if('serviceWorker' in navigator){
     window.location.reload();
   });
   window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js?v=v25-receipt-president').then(reg=>{
+    navigator.serviceWorker.register('sw.js?v=v26-rawd-report').then(reg=>{
       reg.update().catch(()=>{});
       
     }).catch(()=>{
@@ -18151,13 +18191,13 @@ try{
   var low=function(){ return !bat.charging && bat.level<0.3; };        /* بطارية ضعيفة وماشي فالشحن */
   var hiddenGap=function(){ return bat.charging?300000:(low()?1800000:600000); }; /* فالخلفية: 5 / 10 / 30 دقيقة */
 
-  var GAPS=[0,10000,30000,60000,120000,300000]; /* backoff للبحث: كل ما ما لقاش هاتف كيتباعد */
+  var GAPS=[0,1500,2500,3000,4000,4000]; /* ⚡ سريع: المزامنة يدوية وكتطفى بعد 5 دقائق */ /* backoff للبحث: كل ما ما لقاش هاتف كيتباعد */
   var emptyN=0, lastAt=0, lastRes={ip:null,peers:[]}, scanning=null, wrapped=null, dirtyAt=0;
   function resetBackoff(){ emptyN=0; lastAt=0; }
   function smartScan(real){
     if(scanning) return scanning;
-    var gap=Math.max(GAPS[Math.min(emptyN,GAPS.length-1)]*(low()?3:1), document.hidden?hiddenGap():0);
-    if(dirtyAt && Date.now()-dirtyAt<15000) gap=Math.min(gap,20000); /* تعديل جديد: نقلبو على الهاتف الآخر (مرة كل 20 ثانية كحد أقصى) */
+    var gap=Math.max(GAPS[Math.min(emptyN,GAPS.length-1)], document.hidden?hiddenGap():0);
+    if(dirtyAt && Date.now()-dirtyAt<15000) gap=Math.min(gap,1500); /* تعديل جديد: نقلبو على الهاتف الآخر (مرة كل 20 ثانية كحد أقصى) */
     if(lastAt && Date.now()-lastAt<gap) return Promise.resolve(lastRes); /* بلا بحث فالشبكة = بلا استهلاك */
     scanning=Promise.resolve(real.scan()).then(function(r){
       lastAt=Date.now(); lastRes=r||{ip:null,peers:[]};
@@ -18204,7 +18244,7 @@ try{
   /* 3) الحفظ المتكرر: عدة save فدفعة وحدة (2.5 ثانية بدل 0.6) باش ما يتعاودش حساب البصمات */
   window.setTimeout=function(fn,ms){
     var a=Array.prototype.slice.call(arguments);
-    try{ if(ms===600 && typeof fn==='function'){ var s=srcOf(fn); if(s.length<90 && s.indexOf('pushNow()')>-1) a[1]=2500; } }catch(e){}
+    try{ if(ms===600 && typeof fn==='function'){ var s=srcOf(fn); if(s.length<90 && s.indexOf('pushNow()')>-1) a[1]=250; } }catch(e){}
     return _st.apply(window,a);
   };
   /* رجوع السرعة العادية فاللحظات المهمة: أزرار المزامنة، رجوع النت، فتح التطبيق */
@@ -18277,7 +18317,7 @@ async function pushNow(extraIds){
   if(busy){ again=true; return; } busy=true;
   try{
     scanLocal();
-    if(!peers.length && Date.now()-lastScanAt>15000){ await discover(false); }
+    if(!peers.length && Date.now()-lastScanAt>2500){ await discover(false); }
     if(!peers.length) return;
     var ids={}; Object.keys(PEND).forEach(function(k){ ids[k]=1; }); (extraIds||[]).forEach(function(k){ ids[k]=1; });
     var list=Object.keys(ids), del=delIds();
@@ -18347,14 +18387,15 @@ function applyRecs(o){
   if(changed){ DBG.applied+=changed; saveMaps(); try{ save(); }catch(e){} if(added||upd){ try{ toast('🔗 وصلات تعديلات من الهاتف الآخر ('+(added+upd)+')'); }catch(e){} } status='✅ تحدّث من الهاتف الآخر'; stamp(); refreshUi(); }
 }
 /* التشغيل */
-function soon(){ if(!running) return; misses=0; nextScan=0; clearTimeout(soonT); soonT=setTimeout(function(){ pushNow(); },600); }
+function soon(){ if(!running) return; misses=0; nextScan=0; clearTimeout(soonT); soonT=setTimeout(function(){ pushNow(); },250); }
 async function startSync(){
   if(running||starting) return;
   if(!curCode()){ status='⚠️ دخل كود المزامنة أولا (نفس الكود فالهاتفين)'; refreshUi(); return; }
-  starting=true; try{ loadMaps(); var r=await P.start(); myIp=r.ip||null; running=true; localStorage.setItem(K_ON,'1'); scanLocal(); status='🔍 كنقلب على الهاتف الآخر...'; refreshUi(); await drain(); await discover(true); askBattery(); clearInterval(timer); var tick=0; misses=0; nextScan=0; timer=setInterval(function(){ if(!running||document.visibilityState==='hidden') return; tick++; drain(); if(!peers.length){ if(tick>=nextScan){ discover(true); misses++; nextScan=tick+Math.min(Math.pow(2,misses),16); } } else { misses=0; if(tick%4===0) pushNow(); } },15000); }
+  starting=true; try{ loadMaps(); var r=await P.start(); myIp=r.ip||null; running=true; localStorage.setItem(K_ON,'1'); clearTimeout(autoOffT); autoOffT=setTimeout(function(){ if(running){ stopSync().then(function(){ status='⏹ تطفات بوحدها من بعد 5 دقائق'; refreshUi(); }); } },300000); scanLocal(); status='🔍 كنقلب على الهاتف الآخر...'; refreshUi(); await drain(); await discover(true); askBattery(); clearInterval(timer); var tick=0; misses=0; nextScan=0; timer=setInterval(function(){ if(!running||document.visibilityState==='hidden') return; tick++; drain(); if(!peers.length){ if(tick>=nextScan){ discover(true); misses++; nextScan=tick+Math.min(misses,2); } } else { misses=0; pushNow(); } },3000); }
   catch(e){ status='⚠️ ما قدرتش نشغل السيرفر المحلي — غادي نعاود'; refreshUi(); } finally{ starting=false; }
 }
-async function stopSync(){ running=false; localStorage.setItem(K_ON,'0'); clearInterval(timer); try{ await P.stop(); }catch(e){} peers=[]; status='متوقف'; refreshUi(); }
+var autoOffT=null;
+async function stopSync(){ clearTimeout(autoOffT); running=false; localStorage.setItem(K_ON,'0'); clearInterval(timer); try{ await P.stop(); }catch(e){} peers=[]; status='متوقف'; refreshUi(); }
 var draining=false;
 async function drain(){ if(draining||!running) return; draining=true; try{ for(var g=0;g<200;g++){ var r=await P.drain(); var it=(r&&r.items)||[]; for(var k=0;k<it.length;k++){ await onMsg({data:it[k].data,from:it[k].from}); } if(!r||!r.more) break; } }catch(e){} finally{ draining=false; } }
 async function askBattery(){ try{ if(localStorage.getItem('lanSyncBattAskV1')) return; var r=await P.isIgnoringBattery(); if(r&&!r.ignoring){ localStorage.setItem('lanSyncBattAskV1','1'); await P.requestIgnoreBattery(); } }catch(e){} }
@@ -18362,14 +18403,13 @@ try{ P.addListener('pending', function(){ drain(); }); }catch(e){}
 try{ P.addListener('message', onMsg); }catch(e){}
 var _save=window.save;
 if(typeof _save==='function'){ window.save=function(){ var r=_save.apply(this,arguments); try{ soon(); }catch(e){} return r; }; }
-document.addEventListener('visibilitychange',function(){ if(!running && document.visibilityState==='visible' && localStorage.getItem(K_ON)!=='0' && curCode()) startSync(); });
 window.addEventListener('online',function(){ if(running) setTimeout(function(){ discover(true); },1500); });
 /* حارس التشغيل التلقائي: بعد إطفاء/تشغيل الهاتف الواي-فاي كيتأخر، فكنعاودو حتى يتشغل بوحدو */
 var _wdBusy=false;
 async function lanWatchdog(){
   if(_wdBusy) return; _wdBusy=true;
   try{
-    if(localStorage.getItem(K_ON)==='0' || !curCode()) return;
+    if(!running || !curCode()) return;
     if(!running && !starting){ await startSync(); }
     else if(running && !myIp){ /* السيرفر تشغل قبل ما يجي الواي-فاي: نعاودو نربطو */
       var r0=null; try{ r0=await P.start(); }catch(e){}
@@ -18401,7 +18441,7 @@ box.innerHTML='<div style="font-weight:bold;margin-bottom:6px">🔗 مزامنة
 +'<button id="lanFind" style="flex:1;padding:9px;border:0;border-radius:8px;background:#7c3aed;color:#fff">🔍 قلب</button></div>'
 +'<div id="lanInfo" style="margin-top:8px;font-size:12px;color:#555"></div>'
 +'<div style="margin-top:6px;text-align:left"><button id="lanClose" style="padding:6px 14px;border:0;border-radius:8px;background:#e5e7eb">سد</button></div>';
-function refreshUi(){ var a=document.getElementById('lanSt'); if(a){ a.textContent=status; document.getElementById('lanTog').textContent=running?'⏹ إيقاف':'▶️ تشغيل'; document.getElementById('lanInfo').textContent=(myIp?('IP ديالي: '+myIp+' — '):'')+'[رسائل:'+DBG.got+' كود غالط:'+DBG.badKey+' حساب مختلف:'+DBG.badProf+' تطبقو:'+DBG.applied+'] — '+'الهواتف: '+(peers.length?peers.join(', '):'ما كاين حتى واحد')+' — آخر مزامنة: '+lastTxt()+' — كيبدا أوتوماتيكيا مع فتح التطبيق بلا ما تضغط على والو، وكتخدم فالخلفية حتى والتطبيق مغلوق (خدمة صامتة)'; }
+function refreshUi(){ var a=document.getElementById('lanSt'); if(a){ a.textContent=status; document.getElementById('lanTog').textContent=running?'⏹ إيقاف':'▶️ تشغيل'; document.getElementById('lanInfo').textContent=(myIp?('IP ديالي: '+myIp+' — '):'')+'[رسائل:'+DBG.got+' كود غالط:'+DBG.badKey+' حساب مختلف:'+DBG.badProf+' تطبقو:'+DBG.applied+'] — '+'الهواتف: '+(peers.length?peers.join(', '):'ما كاين حتى واحد')+' — آخر مزامنة: '+lastTxt()+' — كتبدا غير مللي كتكلك على الخانة (فالهاتفين معا) وكتطفى بوحدها من بعد 5 دقائق'; }
   if(admBtn) admBtn.textContent='🔗 مزامنة الهاتفين'+(running?(peers.length?' ✅':' ⏳'):''); }
 function setCode(c){ c=normCode(c); localStorage.setItem(K_CODE,c); keyP=null; var i=document.getElementById('lanCode'); if(i) i.value=fmtCode(c); return c; }
 function mount(){
@@ -18414,13 +18454,17 @@ function mount(){
   document.getElementById('lanTog').onclick=function(){ setCode(inp.value); if(running) stopSync(); else startSync(); };
   document.getElementById('lanFind').onclick=function(){ if(!running){ status='شغل المزامنة أولا'; refreshUi(); return; } discover(true); };
   document.getElementById('lanFull').onclick=function(){ if(!running){ status='شغل المزامنة أولا'; refreshUi(); return; } FP={}; TS={}; if(peers.length){ sendAll({t:'hello',p:prof(),from:dev,have:[],del:delIds()}).then(function(){ status='🔄 تصيفطات مزامنة كاملة'; refreshUi(); }); } else discover(true); };
-  /* الزر داخل لوحة الإدارة */
-  var ref=document.getElementById('appAutoLockBtn'), host=ref&&ref.parentElement;
-  if(host){ admBtn=document.createElement('button'); admBtn.className='btn-secondary'; admBtn.style.cssText='width:100%;background:linear-gradient(135deg,#f0fdfa,#fff);border:1.5px solid #0f766e;color:#0f766e;';
-    admBtn.onclick=function(){ try{ closeOverlay('adminPanelOverlay'); }catch(e){} if(!curCode()) setCode(genCode()); box.style.display='block'; refreshUi(); };
-    host.insertBefore(admBtn,ref); }
+  /* الخانة فالواجهة الرئيسية */
+  /* 2026-11-28: الزر بجانب «التحكم فالسحابات» فالواجهة الرئيسية */
+  var cloudB=document.getElementById('cloudControlMainBtn');
+  if(cloudB && cloudB.parentElement){
+    var stl=document.createElement('style'); stl.textContent='#cloudControlMainBtn{grid-column:2/4!important;} #lanHomeBtn{order:2;grid-column:1/2;font-size:13px!important;padding:0 6px!important;white-space:nowrap;background:linear-gradient(135deg,#0f766e,#0d9488)!important;color:#fff!important;border:none!important;}';
+    document.head.appendChild(stl);
+    admBtn=document.createElement('button'); admBtn.className='pill-btn hdr-btn'; admBtn.id='lanHomeBtn'; admBtn.textContent='🔗 مزامنة الهاتفين';
+    admBtn.onclick=function(){ if(!curCode()) setCode(genCode()); box.style.display='block'; refreshUi(); if(!running) startSync(); };
+    cloudB.parentElement.insertBefore(admBtn,cloudB); }
   refreshUi();
-  if(localStorage.getItem(K_ON)!=='0' && curCode()) setTimeout(startSync,2000);
+  /* 2026-11-28: ما كتبدا أبدا بوحدها — غير مللي كتكلك على خانة مزامنة الهاتفين */
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
 }catch(e){ console.warn('lansync init error',e); }
@@ -18544,5 +18588,143 @@ window.__liveSyncPull=pull;
 })();
 </script>
 
+<script>
+/* ⚡ إضافة معزولة: تسريع ظهور الوصل — بلا تغيير الجودة (SCALE/JPEG) ولا أي كود قديم */
+(function(){
+  'use strict';
+  var inflight = {};
+  function prewarm(id){
+    try{
+      if(!id || inflight[id] || typeof students==='undefined' || typeof prewarmStudentCards!=='function') return;
+      var s = students.find(function(x){ return x.id===id; });
+      if(!s) return;
+      inflight[id] = true;
+      Promise.resolve(prewarmStudentCards(s)).catch(function(){}).then(function(){ setTimeout(function(){ delete inflight[id]; }, 1500); });
+    }catch(e){}
+  }
+  function idle(fn){ (window.requestIdleCallback ? requestIdleCallback(fn,{timeout:600}) : setTimeout(fn,60)); }
+
+  // 1) فتح بطاقة الطالب (toggleReveal): نسخنو الوصل ديالو فورا، قبل ما يضغط على "وصل"
+  try{
+    if(typeof toggleReveal==='function'){
+      var _tr = toggleReveal;
+      window.toggleReveal = toggleReveal = function(id){
+        var wasOpen = false; try{ wasOpen = revealedIds.has(id); }catch(e){}
+        var r = _tr.apply(this, arguments);
+        if(!wasOpen) idle(function(){ prewarm(id); });
+        return r;
+      };
+    }
+  }catch(e){}
+
+  // 2) أول لمسة على زر "🧾 وصل": نبداو البناء قبل الـ click (وقت الدوسة) — كيربح مئات الميلي ثانية
+  document.addEventListener('pointerdown', function(e){
+    try{
+      var b = e.target && e.target.closest && e.target.closest('button[onclick*="openReceiptCard("]');
+      if(!b) return;
+      var m = /openReceiptCard\('([^']+)'\)/.exec(b.getAttribute('onclick')||'');
+      if(m) prewarm(m[1]);
+    }catch(_){}
+  }, true);
+
+  // 3) التسخين العام فالخلفية (_warmOne) كيوقف مؤقتا ملي كاينة بطاقة كتتصاوب — باش الخيط يبقى حر للوصل
+  try{
+    if(typeof _warmOne==='function'){
+      var _w = _warmOne;
+      _warmOne = async function(){
+        var args = arguments, t0 = Date.now();
+        try{ while(typeof _cardBusyUntil!=='undefined' && _cardBusyUntil > Date.now() && Date.now()-t0 < 15000) await new Promise(function(r){ setTimeout(r,250); }); }catch(e){}
+        return _w.apply(this, args);
+      };
+    }
+  }catch(e){}
+})();
+</script>
+
+<script id="phoneSyncModule">
+/* 🔄 مزامنة الهاتفين (يدوية): كتبقى خدامة 5 دقايق بسرعة، من بعد كتوقف وحدها */
+(function(){
+  'use strict';
+  var DURATION = 5*60*1000, TICK = 3000;
+  var active=false, endAt=0, tickT=null, cdT=null, pushT=null, busy=false, lastRemoteTs=null, lastDelLen=null;
+  function btn(){ return document.getElementById('phoneSyncBtn'); }
+  function say(m){ try{ toast(m); }catch(e){} }
+  function ready(){ try{ return !!(fbDb && fbAuth && fbAuth.currentUser) && navigator.onLine; }catch(e){ return false; } }
+  function setLabel(){
+    var b=btn(); if(!b) return;
+    if(!active){ b.innerHTML='🔄 مزامنة الهاتفين 📱📱'; b.classList.remove('ps-on'); return; }
+    var left=Math.max(0,endAt-Date.now()), m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    b.innerHTML='⏳ كنزامنو… '+m+':'+(s<10?'0':'')+s+' ⏹️ إيقاف'; b.classList.add('ps-on');
+  }
+  async function pullNow(){ try{ if(typeof window.__liveSyncPull==='function') await window.__liveSyncPull(); }catch(e){} }
+  async function pushNow(){
+    if(!ready()) return;
+    try{ await fbUploadBackup(false); }catch(e){ console.warn('phoneSync push',e); }
+    try{ var sn=await fbDb.ref('users/'+currentDataUid+'/updatedAt').get(); lastRemoteTs=sn.val()||0; }catch(e){}
+  }
+  function schedulePush(){ if(!active) return; clearTimeout(pushT); pushT=setTimeout(function(){ if(active) pushNow(); },1200); }
+  async function cycle(){
+    if(!active || busy) return;
+    if(Date.now()>=endAt){ stop(true); return; }
+    if(!ready()) return;
+    busy=true;
+    try{
+      var base='users/'+currentDataUid;
+      var r=await Promise.all([ fbDb.ref(base+'/updatedAt').get(), fbDb.ref(base+'/deletedLog').get() ]);
+      var ts=r[0].val()||0, dl=r[1].exists()?JSON.stringify(r[1].val()).length:0;
+      if(lastRemoteTs===null){ lastRemoteTs=ts; lastDelLen=dl; }
+      else if(ts!==lastRemoteTs || dl!==lastDelLen){ lastRemoteTs=ts; lastDelLen=dl; await pullNow(); }
+    }catch(e){ console.warn('phoneSync tick',e); }
+    busy=false;
+  }
+  var PAIR_HASH='f29e9aa3714cc75b880c8ef606d141ef8cbbfab58f514050ac15f23e9aad444d', PAIR_KEY='phoneSyncPairOkV1';
+  async function pairOk(){
+    try{ if(localStorage.getItem(PAIR_KEY)===PAIR_HASH) return true; }catch(e){}
+    var c=null; try{ c=await askCodeAsync('🔗 دخل كود ربط الهاتفين'); }catch(e){}
+    if(!c) return false;
+    var h=''; try{ h=await sha256Hex(String(c).trim()); }catch(e){}
+    if(h!==PAIR_HASH){ say('⛔ كود الربط غالط'); return false; }
+    try{ localStorage.setItem(PAIR_KEY,PAIR_HASH); }catch(e){}
+    return true;
+  }
+  async function start(){
+    if(!(await pairOk())) return;
+    if(!ready()){ say('⚠️ تأكد من النت وأن Firebase تّصل، وعاود'); return; }
+    active=true; endAt=Date.now()+DURATION; lastRemoteTs=null; lastDelLen=null;
+    setLabel(); say('🔄 بدات مزامنة الهاتفين — 5 دقايق');
+    clearInterval(cdT); cdT=setInterval(setLabel,1000);
+    clearInterval(tickT); tickT=setInterval(cycle,TICK);
+    busy=true;
+    try{ await pullNow(); await pushNow(); say('✅ الهاتف دابا متزامن — كل تعديل غادي يوصل للهاتف الآخر'); }catch(e){}
+    busy=false;
+  }
+  function stop(auto){
+    active=false; clearInterval(tickT); clearInterval(cdT); clearTimeout(pushT); setLabel();
+    say(auto ? '⏹️ سالات المزامنة (5 دقايق). دوس الزر باش تبدا من جديد' : '⏹️ تّوقفات مزامنة الهاتفين');
+  }
+  window.togglePhoneSync=function(){ if(active) stop(false); else start(); };
+  var _s=window.save;
+  if(typeof _s==='function'){ window.save=function(){ var r=_s.apply(this,arguments); try{ schedulePush(); }catch(e){} return r; }; }
+  document.addEventListener('visibilitychange',function(){ if(active && document.visibilityState==='visible') setTimeout(cycle,300); });
+  window.addEventListener('online',function(){ if(active) setTimeout(function(){ pullNow().then(pushNow); },1000); });
+})();
+</script>
+<script id="speedBoost2">
+(function(){
+  function idle(fn,t){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:t||3000}); else setTimeout(fn,500); }
+  /* تسخين خط الإيموجي/العربية فالـ canvas: أول رسم كيتأخر، هكا كيوجد قبل أول وصل */
+  function warmFonts(){ try{ var c=document.createElement('canvas'); c.width=c.height=64; var x=c.getContext('2d'); x.direction='rtl'; x.font='bold 18px "Segoe UI", Tahoma, Arial, sans-serif'; x.fillText('📆❌✅💰🧾🧸📖 الأشهر خالصة',2,30); x.font='16px "Segoe UI", Tahoma, Arial, sans-serif'; x.fillText('0123456789 درهم',2,50); }catch(e){} }
+  /* تسخين الوصولات ديال المتأخرين أولا (هوما اللي كيخلصو وكيخرج ليهم الوصل) */
+  function warmLate(){
+    try{
+      if(typeof students==='undefined'||typeof backgroundTasks==='undefined'||!backgroundTasks||typeof prewarmStudentCards!=='function') return;
+      students.filter(function(s){ try{ return s && computeStatus(s).status==='late'; }catch(e){ return false; } }).slice(0,15)
+        .forEach(function(s){ try{ backgroundTasks.push(function(){ return prewarmStudentCards(s); }); }catch(e){} });
+    }catch(e){}
+  }
+  setTimeout(function(){ idle(warmFonts); },1500);
+  setTimeout(function(){ idle(warmLate,5000); },7000);
+})();
+</script>
 </body>
 </html>
