@@ -494,7 +494,7 @@ jobs:
               @Override
               public void onReceive(Context ctx, Intent intent) {
                   try {
-                      if (!ctx.getSharedPreferences("lansync_prefs", Context.MODE_PRIVATE).getBoolean("on", true)) return;
+                      if (!ctx.getSharedPreferences("lansync_prefs", Context.MODE_PRIVATE).getBoolean("on", false)) return;
                       Intent i = new Intent(ctx, LanSyncService.class);
                       if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i); else ctx.startService(i);
                   } catch (Throwable t) { }
