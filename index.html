@@ -781,8 +781,6 @@ body .top-actions #psRunBtn.ps-on{background:linear-gradient(135deg,#f9a8d4,#fde
     </div>
     <button class="pill-btn hdr-btn" id="phoneSyncBtn" onclick="togglePhoneSync()">🔄 مزامنة الهاتفين 📱📱</button>
     <button class="pill-btn hdr-btn" id="psRunBtn" onclick="togglePhoneSync()">📶 تشغيل</button>
-    <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
-    <button class="pill-btn hdr-btn" id="adminMainBtn" onclick="openAdminPanel()">🗂️ الإدارة 😄</button>
     <button class="hdr-btn" id="hdrBellBtn" aria-label="التنبيهات" onclick="try{enableAndroidNotifications()}catch(e){}">🔔</button>
   </div>
   <div id="holidayBanner" style="display:none;background:#fff7e6;border:1px solid #f0d38a;color:#7a5b00;border-radius:8px;padding:4px 10px;margin:8px 16px 0;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
@@ -818,6 +816,11 @@ body .top-actions #psRunBtn.ps-on{background:linear-gradient(135deg,#f9a8d4,#fde
 </div>
 
 <div class="list" id="list"></div>
+
+<div class="top-actions" id="bottomActions">
+    <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
+    <button class="pill-btn hdr-btn" id="adminMainBtn" onclick="openAdminPanel()">🗂️ الإدارة 😄</button>
+</div>
 
 <div class="fab-row">
   <button class="fab-small" id="scrollTopFab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="رجوع لأعلى">⬆</button>
@@ -17762,7 +17765,9 @@ async function pruneOrphanReceiptBase(){
 // ── 2) نقل زرّي الرسائل والمزامنة للهيدر (فوق، جنب الإدارة) ──
 function integrateMsgPills(){
   try{
-    const bar = document.querySelector('header .top-actions');
+    const topBar = document.querySelector('header .top-actions');
+    const bottomBar = document.getElementById('bottomActions');
+    const bar = topBar;
     if(!bar) return;
     // نحددو البطاقة الخضراء ديال "الإدارة" — كنحطو الأزرار قبلها
     // ⭐ 2026-09-20 (فيكس): زر "الإدارة" راه محشور جوا <div> واحد فرعي، ماشي ابن مباشر
@@ -17770,8 +17775,10 @@ function integrateMsgPills(){
     // فـ catch)، والزر ماكيتحركش أبدا. هنا كنطلعو للأب اللي هو فعلا ابن مباشر ديال bar.
     let adminBtn = Array.from(bar.querySelectorAll('button')).find(b => (b.textContent||'').indexOf('الإدارة') !== -1) || null;
     while(adminBtn && adminBtn.parentElement !== bar) adminBtn = adminBtn.parentElement;
-    const fix = (pill, tint) => {
+    const fix = (pill, tint, toBottom) => {
       if(!pill || pill.__inHeader) return;
+      const bar = (toBottom && bottomBar) ? bottomBar : topBar;
+      if(toBottom && bottomBar) adminBtn = document.getElementById('adminMainBtn');
       // نطفئو التموضع العائم (الكلاس .ib-pill فيه position:fixed — الستايل الداخلي كيغلب)
       pill.style.position = 'static';
       pill.style.inset = 'auto';
@@ -17784,10 +17791,10 @@ function integrateMsgPills(){
       pill.style.fontWeight = '800';
       pill.style.whiteSpace = 'nowrap';
       if(tint){ pill.style.background = tint; pill.style.color = '#fff'; pill.style.borderColor = tint; }
-      bar.insertBefore(pill, adminBtn); // adminBtn=null هنا كيخدم عادي (كيزيد فالأخير)
+      bar.insertBefore(pill, (bar===bottomBar)? document.getElementById('adminMainBtn') : null); // adminBtn=null هنا كيخدم عادي (كيزيد فالأخير)
       pill.__inHeader = true; // نعلمو النجاح غير من بعد ما يتم الإدخال فعلا، باش يتعاود المحاولة إلى فشل
     };
-    fix(document.getElementById('ibPill'), '#c0392b');   // 📬 الرسائل — أحمر أنيق
+    fix(document.getElementById('ibPill'), '#c0392b', true);   // 📬 الرسائل — أحمر أنيق
     fix(document.getElementById('smPill'), '#229ED9');   // 📨 مزامنة نصية — أزرق تليغرام
   }catch(e){ console.error('integrateMsgPills', e); }
 }
@@ -19234,6 +19241,12 @@ body .hdr-grid .income-card,body .hdr-grid .gal-card,body .hdr-grid .hol-card{mi
 body .hdr-grid .gal-card .hc-s{display:none!important;}
 body .search-wrap{padding:8px 14px 0!important;}
 body .search-wrap input{height:clamp(36px,5.6vh,44px)!important;box-sizing:border-box;}
+</style>
+<style id="bottomActionsCss">
+body #bottomActions{order:0!important;display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:10px 8px!important;margin:16px 14px 150px!important;padding:0!important;position:relative!important;}
+body #bottomActions #ibPill{order:1!important;grid-column:span 3!important;}
+body #bottomActions #cloudControlMainBtn{order:2!important;grid-column:span 3!important;}
+body #bottomActions #adminMainBtn{order:3!important;grid-column:1/-1!important;}
 </style>
 </body>
 </html>
