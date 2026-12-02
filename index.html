@@ -561,6 +561,10 @@ body::before{opacity:.22!important;}
 .list .card{content-visibility:auto;contain-intrinsic-size:auto 96px;}
 .card,.stats,.sec-card,header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 </style>
+<style id="psRunCss">
+body .top-actions #psRunBtn{order:2!important;grid-column:span 3!important;height:56px!important;min-height:56px!important;background:linear-gradient(135deg,#fbcfe8,#fff1f7)!important;color:#9d174d!important;border:2px solid #ec4899!important;white-space:normal!important;line-height:1.2!important;text-align:center;padding:0 6px!important;font-size:13px!important;font-weight:800!important;border-radius:18px!important;}
+body .top-actions #psRunBtn.ps-on{background:linear-gradient(135deg,#f9a8d4,#fde68a)!important;border-color:#db2777!important;animation:psPulse 1.6s ease-in-out infinite;}
+</style>
 </head>
 <body>
 <script>
@@ -776,6 +780,7 @@ body::before{opacity:.22!important;}
     <span id="cloudPendingBadge" onclick="showCloudPendingDetails();" title="عدد الطلبة/التعديلات اللي مازال ما تأكدش دخولها لكل السحابات" style="display:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;flex-shrink:0;align-self:center;">0</span>
     </div>
     <button class="pill-btn hdr-btn" id="phoneSyncBtn" onclick="togglePhoneSync()">🔄 مزامنة الهاتفين 📱📱</button>
+    <button class="pill-btn hdr-btn" id="psRunBtn" onclick="togglePhoneSync()">📶 تشغيل</button>
     <button class="pill-btn hdr-btn" id="cloudControlMainBtn" onclick="openCloudVPanel()">☁️ التحكم فالسحابات</button>
     <button class="pill-btn hdr-btn" id="adminMainBtn" onclick="openAdminPanel()">🗂️ الإدارة 😄</button>
     <button class="hdr-btn" id="hdrBellBtn" aria-label="التنبيهات" onclick="try{enableAndroidNotifications()}catch(e){}">🔔</button>
@@ -917,6 +922,7 @@ body::before{opacity:.22!important;}
     <div style="text-align:center;font-size:15px;letter-spacing:8px;margin:-8px 0 8px;opacity:.7;">🌸😄💛🌸😄💛</div>
     <div style="font-size:12.5px;color:var(--sub);margin-bottom:14px;text-align:center;">كل خانة هنا محمية بالكود السري 🔒</div>
     <div class="sheet-actions" style="flex-direction:column;gap:10px;">
+      <button class="btn-secondary" id="phoneSyncAdmBtn" style="width:100%;background:linear-gradient(135deg,#bbf7d0,#e9fcef);border:2px solid #22c55e;color:#14532d;" onclick="togglePhoneSync()">🔄 مزامنة الهاتفين 📱📱</button>
       <button class="btn-secondary" style="width:100%;background:linear-gradient(135deg,#ecfdf5,#fff);border:1.5px solid #059669;color:#047857;" onclick="openFeesPanelWithCode()">💰 خانة الرسوم 🔒</button>
       <button class="btn-secondary" style="width:100%;background:linear-gradient(135deg,var(--green-light),#fff);border:1.5px solid var(--green);color:var(--green);" onclick="closeOverlay('adminPanelOverlay'); openStudentsReportPreview()">📄 تقرير الطلبة</button>
       <button class="btn-secondary" style="width:100%;background:linear-gradient(135deg,#fde8ec,#fff);border:1.5px solid #e0577a;color:#c23a5c;" onclick="closeOverlay('adminPanelOverlay'); openBirthDateReportOverlay()">🎂 تقرير تواريخ الازدياد</button>
@@ -18562,18 +18568,6 @@ function mount(){
     admBtn.onclick=function(){ try{ closeOverlay('adminPanelOverlay'); }catch(e){} if(!curCode()) setCode(genCode()); box.style.display='block'; refreshUi(); };
     admBox.insertBefore(admBtn,admBox.firstChild);
   }
-  /* 2026-11-28: زر «تشغيل» فالواجهة الرئيسية حدا 🔄 مزامنة الهاتفين — كيشغل/كيوقف المزامنة المحلية (نفس الروتر) وكيتطفى بوحدو من بعد 5 دقايق */
-  try{
-    var psb=document.getElementById('phoneSyncBtn');
-    if(psb && psb.parentNode && !document.getElementById('lanRunBtn')){
-      var stl=document.createElement('style'); stl.id='lanRunCss';
-      stl.textContent='#lanRunBtn{order:3;grid-column:1/2!important;font-size:12.5px!important;line-height:1.2!important;white-space:normal!important;padding:0 6px!important;text-align:center;background:linear-gradient(135deg,#ccfbf1,#e0f2fe)!important;color:#0f766e!important;border:1.5px solid #0f766e!important;}#lanRunBtn.lan-on{background:linear-gradient(135deg,#99f6e4,#fde68a)!important;border-color:#0d9488!important;animation:psPulse 1.6s ease-in-out infinite;}body.teacher-ui #lanRunBtn{grid-column:2/3!important;}';
-      document.head.appendChild(stl);
-      mainBtn=document.createElement('button'); mainBtn.className='pill-btn hdr-btn'; mainBtn.id='lanRunBtn'; mainBtn.type='button';
-      mainBtn.onclick=onMainClick;
-      psb.parentNode.insertBefore(mainBtn, psb.nextSibling);
-    }
-  }catch(e){ console.warn('lan main btn', e); }
   refreshUi();
   /* 2026-11-28: ما كتبدا أبدا بوحدها — غير مللي كتكلك على «📶 تشغيل» فالواجهة الرئيسية */
 }
@@ -18762,10 +18756,17 @@ window.__liveSyncPull=pull;
   function say(m){ try{ toast(m); }catch(e){} }
   function ready(){ try{ return !!(fbDb && fbAuth && fbAuth.currentUser) && navigator.onLine; }catch(e){ return false; } }
   function setLabel(){
-    var b=btn(); if(!b) return;
-    if(!active){ b.innerHTML='🔄 مزامنة الهاتفين 📱📱'; b.classList.remove('ps-on'); return; }
-    var left=Math.max(0,endAt-Date.now()), m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
-    b.innerHTML='⏳ كنزامنو… '+m+':'+(s<10?'0':'')+s+' ⏹️ إيقاف'; b.classList.add('ps-on');
+    var b=btn(), r=document.getElementById('psRunBtn'), a=document.getElementById('phoneSyncAdmBtn');
+    if(!active){
+      if(b){ b.innerHTML='🔄 مزامنة الهاتفين 📱📱'; b.classList.remove('ps-on'); }
+      if(r){ r.innerHTML='📶 تشغيل'; r.classList.remove('ps-on'); }
+      if(a){ a.innerHTML='🔄 مزامنة الهاتفين 📱📱'; }
+      return;
+    }
+    var left=Math.max(0,endAt-Date.now()), m=Math.floor(left/60000), s=Math.floor((left%60000)/1000), t=m+':'+(s<10?'0':'')+s;
+    if(b){ b.innerHTML='⏳ كنزامنو… '+t; b.classList.add('ps-on'); }
+    if(r){ r.innerHTML='⏹️ إيقاف<br>'+t; r.classList.add('ps-on'); }
+    if(a){ a.innerHTML='⏳ كنزامنو… '+t+' ⏹️ إيقاف'; }
   }
   async function pullNow(){ try{ if(typeof window.__liveSyncPull==='function') await window.__liveSyncPull(); }catch(e){} }
   async function pushNow(){
@@ -19200,5 +19201,39 @@ body .hdr-grid .income-value{font-size:14px!important;} body .hdr-grid .hc-v b{f
   window.addEventListener('focus',renderHomeDate);
 })();
 </script>
+<style id="homeFitV1">
+/* ===== الواجهة الرئيسية: كل الخانات ظاهرة بلا سكرول (الأحجام كتتكيف مع طول الشاشة) ===== */
+body .hdr-flowers{display:none!important;}
+body #homeDateBar{margin:6px 14px 0!important;padding:clamp(4px,1vh,9px) 16px!important;border-radius:18px!important;}
+body #homeDateBar .hd-day{font-size:clamp(18px,3.3vh,24px)!important;}
+body #homeDateBar .hd-date{font-size:clamp(12.5px,2vh,15px)!important;line-height:1.25!important;}
+body #homeDateBar .hd-num{font-size:11px!important;}
+body #seasonBadge{margin:4px auto 0!important;padding:2px 12px!important;font-size:12px!important;}
+body .stats{margin:8px 14px 0!important;gap:8px!important;}
+body .stats .stat,body .stats .stat+.stat{padding:clamp(6px,1.5vh,13px) 4px clamp(5px,1.2vh,10px)!important;border-radius:18px!important;font-size:clamp(13px,2vh,15px)!important;}
+body .stats .stat b{font-size:clamp(28px,5.2vh,42px)!important;}
+body .sec-title{margin:8px 16px 4px!important;font-size:clamp(15px,2.4vh,18px)!important;}
+body .sec-grid{gap:10px!important;}
+body .sec-card{min-height:clamp(88px,14.5vh,128px)!important;padding:clamp(6px,1.2vh,12px) 10px!important;border-radius:22px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+body .sec-name,body .sec-name.sec-big{font-size:clamp(19px,3.2vh,25px)!important;}
+body .sec-count b{font-size:clamp(32px,5.8vh,48px)!important;}
+body .sec-sub{margin-top:3px!important;padding:3px 10px!important;font-size:12px!important;}
+body .top-actions{margin:8px 14px 0!important;gap:6px!important;}
+body .top-actions #phoneSyncBtn,body .top-actions #psRunBtn,body .top-actions #adminMainBtn,body .top-actions #hdrBellBtn,body .top-actions #ibPill,body .top-actions #cloudControlMainBtn,body .top-actions #smPill{height:clamp(38px,6.2vh,48px)!important;min-height:clamp(38px,6.2vh,48px)!important;border-radius:16px!important;font-size:clamp(11.5px,1.8vh,13.5px)!important;line-height:1.15!important;white-space:normal!important;padding:0 4px!important;}
+body .top-actions #phoneSyncBtn{order:1!important;grid-column:span 3!important;}
+body .top-actions #psRunBtn{order:2!important;grid-column:span 3!important;}
+body .top-actions #adminMainBtn{order:3!important;grid-column:span 5!important;font-size:clamp(14px,2.3vh,17px)!important;}
+body .top-actions #hdrBellBtn{order:4!important;grid-column:span 1!important;}
+body .top-actions #ibPill{order:5!important;grid-column:span 2!important;}
+body .top-actions #cloudControlMainBtn{order:6!important;grid-column:span 2!important;}
+body .top-actions #smPill{order:7!important;grid-column:span 2!important;}
+body.teacher-ui .top-actions #ibPill{grid-column:span 3!important;}
+body.teacher-ui .top-actions #cloudControlMainBtn{grid-column:span 3!important;}
+body .hdr-grid{margin:8px 14px 0!important;gap:6px!important;grid-template-columns:1fr 1fr!important;}
+body .hdr-grid .income-card,body .hdr-grid .gal-card,body .hdr-grid .hol-card{min-height:clamp(38px,6vh,48px)!important;padding:3px 8px!important;border-radius:14px!important;}
+body .hdr-grid .gal-card .hc-s{display:none!important;}
+body .search-wrap{padding:8px 14px 0!important;}
+body .search-wrap input{height:clamp(36px,5.6vh,44px)!important;box-sizing:border-box;}
+</style>
 </body>
 </html>
